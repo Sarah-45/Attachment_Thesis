@@ -1,30 +1,15 @@
-"""
-Replika Reddit Data Collector
-
-No API credentials needed.
-
-Requirements:
-    pip install requests pandas
-
-Usage:
-    python3 replika_scraper_10k.py
-
-This version uses pagination to get as many posts as possible per keyword.
-Target: 10,000+ posts before filtering.
-"""
-
 import requests
 import pandas as pd
 import time
 from datetime import datetime
 
-# CONFIGURATION 
+
 
 SUBREDDITS = ["Replika", "replika"]   
 BATCH_SIZE = 100                       
 MAX_BATCHES = 10                       
 
-# KEYWORD GROUPS 
+
 
 KEYWORDS = {
 
@@ -121,7 +106,7 @@ KEYWORDS = {
     ],
 }
 
-# ARCTIC SHIFT API 
+#API 
 
 BASE_URL = "https://arctic-shift.photon-reddit.com/api"
 
@@ -179,7 +164,7 @@ def get_comments(post_id, limit=100):
         return []
 
 
-# SCRAPING 
+#scraping
 
 collected_posts    = {}
 collected_comments = {}
@@ -241,7 +226,6 @@ for subreddit in SUBREDDITS:
             print(f"{new} new  (total so far: {len(collected_posts)})")
             time.sleep(0.5)
 
-# EXPORT 
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M")
 
